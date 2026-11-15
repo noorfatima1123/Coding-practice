@@ -6,13 +6,14 @@ def main():
     print(f"The BMI Value is: {bmi_value}")
 
     if bmi_value<18.5:
-        print("Underweight")
+
+        print(f"{bmi_value:.2f}: Underweight")
     elif bmi_value>18.5 and bmi_value<24.9:
-        print("Normal weight")
+        print(f"{bmi_value:.2f}: Normal weight")
     elif bmi_value>=25 and bmi_value<29.9:
-        print("Overweight")
+        print(f"{bmi_value:.2f}: Overweight")
     else:
-        print("Obesity")
+        print(f"{bmi_value:.2f}: Obesity")
 
 def bmi(height, weight):
     bmi_value=weight/pow(height,2)
