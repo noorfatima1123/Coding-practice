@@ -1,8 +1,7 @@
 #38 mins
-init_blnc=6000
-limit=0
+init_blnc=60000
 new_blnc=0
-while limit<=10:
+while True:
     entry=input("Enter an amount to withdraw (type done to finish withdrawal! )").lower()
     if entry=="done":
         break
@@ -16,10 +15,10 @@ while limit<=10:
             new_blnc=init_blnc-entry
             print(f"Amount withdrawn successfully! New balance is: {new_blnc}")
             init_blnc=new_blnc
-    limit=limit+1
-    if limit==10:
-        print("Limit exceeded for today!")
-        break
+            if init_blnc==50000:
+                print("Withdrawal limit exceeded for today! Come back tomorrow!")
+                break
+   
              
            
     
