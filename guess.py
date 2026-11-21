@@ -1,3 +1,4 @@
+#10 mins
 secret_number=13
 attempts=0
 while True:
