@@ -6,13 +6,15 @@ total=0
 while True:
     age=int(input("Enter age: "))
     if age==0:
-        if i>=5:
-                discount=(10/100)*total
-                total=total-discount
-                print(f"Your fare has been discounted due to {i} people. New fare is Rs. {total}")
-        break
+        if i<5:
+            print(f"Your fare has been discounted due to {i} people. New fare is Rs. {total}")
+        elif i>=5:
+            discount=(10/100)*total
+            total=total-discount
+            print(f"Your fare has been discounted due to {i} people. New fare is Rs. {total}")
+        break       
     else:
-        if age<5:
+        if age<5 and age>0:
             print("Ride is free")
             fare=0
         elif age>=60:
