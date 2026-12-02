@@ -1,8 +1,6 @@
-b=int(input("Enter a base: "))
-p=int(input("Enter a power: "))
-i=1
-total=b
-while i<p:
-    total=total*b
-    i=i+1
-print(total)
+power=1
+base=int(input("Enter a base number: "))
+exponent=int(input("Enter the exponent: "))
+for i in range(exponent):
+    power=power*base
+print(f"Power: {power}")
