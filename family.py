@@ -4,21 +4,30 @@ def main():
     if n<=0:
         print("Invalid entry!")
         return
+    name=[]
+    gender=[]
+    qualification=[]
+    occupation=[]
+    city=[]
+    email=[]
+    age=[]
+    height=[]
+    weight=[]
+    phone_num=[]
     for i in range(1, n+1):
      
-        name=input(f"Name of {i} family member: ")
-        gender=input("Gender: ")
-        qualification=input("Qualification: ")
-        city=input("City: ")
-        occupation=input("Occupation: ")
-        email=input("Email: ")
-
-        age=int(input("Age: "))
-        height=float(input("Height in feet: "))
-        weight=float(input("Weight in kg: "))
-        phone_num=int(input("Phone number: "))
+        name.append(input(f"Name of {i} family member: "))
+        gender.append(input("Gender: "))
+        qualification.append(input("Qualification: "))
+        city.append(input("City: "))
+        occupation.append(input("Occupation: "))
+        email.append(input("Email: "))
+        age.append(int(input("Age: ")))
+        height.append(float(input("Height in feet: ")))
+        weight.append(float(input("Weight in kg: ")))
+        phone_num.append(int(input("Phone number: ")))
     for i in range(1, n+1):
-        display(name, age, gender, qualification, height, weight, city, occupation, email, phone_num, i)
+        display(name[i], age[i], gender[i], qualification[i], height[i], weight[i], city[i], occupation[i], email[i], phone_num[i], i)
 
 
 def display(name, age, gender, qualification, height, weight, city, occupation, email, phone_num, i):
