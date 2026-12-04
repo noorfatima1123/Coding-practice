@@ -17,6 +17,7 @@ def main():
         height=float(input("Height in feet: "))
         weight=float(input("Weight in kg: "))
         phone_num=int(input("Phone number: "))
+    for i in range(1, n+1):
         display(name, age, gender, qualification, height, weight, city, occupation, email, phone_num, i)
 
 
