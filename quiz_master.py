@@ -25,13 +25,7 @@ def quiz(point):
             print("Correct")
             point+=1
             
-        elif one=="A":
-            print("Wrong Answer! Correct answer is C.")
-            
-        elif one=="B":
-            print("Wrong Answer! Correct answer is C.")
-            
-        elif one=="D":
+        elif one=="A" or one=="B" or one=="D":
             print("Wrong Answer! Correct answer is C.")
             
         else:
@@ -48,15 +42,8 @@ def quiz(point):
         if two=="C":
             print("Correct")
             point+=1
-        elif two=="A":
-                    print("Wrong Answer! Correct answer is C.")
-                    
-        elif two=="B":
-                    print("Wrong Answer! Correct answer is C.")
-                    
-        elif two=="D":
-                    print("Wrong Answer! Correct answer is C.")
-                    
+        elif two=="A" or two=="B" or two=="D":
+                    print("Wrong Answer! Correct answer is C.")       
         else:
             print("Invalid entry! Choose from an option above")
             continue
@@ -71,13 +58,7 @@ def quiz(point):
             print("Correct")
             point+=1
             
-        elif three=="A":
-                    print("Wrong Answer! Correct answer is B.")
-                    
-        elif three=="C":
-                    print("Wrong Answer! Correct answer is B.")
-                    
-        elif three=="D":
+        elif three=="A" or three=="C" or three=="D":
                     print("Wrong Answer! Correct answer is B.")
                     
         else:
@@ -95,13 +76,7 @@ def quiz(point):
             print("Correct")
             point+=1
             
-        elif four=="C":
-                    print("Wrong Answer! Correct answer is A.")
-                    
-        elif four=="B":
-                    print("Wrong Answer! Correct answer is A.")
-                    
-        elif four=="D":
+        elif four=="C" or four=="B" or four=="D":
                     print("Wrong Answer! Correct answer is A.")
                     
         else:
@@ -118,13 +93,7 @@ def quiz(point):
             print("Correct")
             point+=1
             
-        elif five=="A":
-                    print("Wrong Answer! Correct answer is D.")
-                    
-        elif five=="B":
-                    print("Wrong Answer! Correct answer is D.")
-                    
-        elif five=="C":
+        elif five=="A" or five=="B" or two=="C":
                     print("Wrong Answer! Correct answer is D.")
                     
         else:
