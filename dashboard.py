@@ -1,3 +1,4 @@
+next_id = 1
 def main():
     names=[]
     genders=[]
@@ -10,36 +11,16 @@ def main():
     weights=[]
     phone_nums=[]
     member_ids=[]
-    next_id = 1
-def is_valid_email(email):
-    return "@" in email and email.endswith(".com") and " " not in email        
-def get_email(prompt):
-    while True:
-        value=input(prompt).strip()
-        if is_valid_email(value):
-            return value
-        print("Invalid email! Enter a valid email like ali@gmail.com") 
-def is_valid_num(phone_num):
-    if len(phone_num)==11 and phone_num.isdigit() and phone_num.startswith("0") and " " not in phone_num:
-        return phone_num
-def get_phone_num(prompt):
-    while True:
-        value=input(prompt).strip()
-        if is_valid_num(value):
-            return value
-        print("Invalid phone number! Enter an 11-digit phone number that starts with 0")
-
-
+    
     while True:
         print("What action do you want to perform?")
         print("1. Add Member")
         print("2. Delete Member")
         print("3. Edit Member")
         print("4. Search a Member")
+        print("5. Display all members")
+        print("6. Exit")
         action=((input("Enter action number: ")))
-        if action not in ["1", "2", "3", "4"]:
-            print("Enter a valid number between 1-4")
-            return
         match action:
             case "1":
                 add_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
@@ -49,86 +30,115 @@ def get_phone_num(prompt):
                 edit_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
             case "4":
                 search_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
+            case "5":
+                display_all(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
+            case "6":
+                print("Goodbye!")
+                break
             case _:
-                print("Please enter a valid number")         
+                print("Please enter a valid number")
 
-def add_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids): 
-    global next_id 
-    n=int(input("How many family members do you want to add? "))
-    if n<=0:
-        print("Invalid entry!")
-        return
-    for i in range(1, n+1):
-        while True:
-            names.append(input("Name of family member: "))
-            has_digit=False
-            for ch in name:
-                if ch.isdigit():
-                    has_digit=True
-                    break
-                if has_digit:
-                    print("Name cannot contain a digit!")
-            genders.append(input("Gender: "))
-            for ch in gender:
-                if ch.isdigit():
-                    has_digit=True
-                    break
-                if has_digit:
-                    print("Gender cannot contain a digit!")
-            qualifications.append(input("Qualification: "))
-            has_digit=False
-            for ch in qualification:
-                if ch.isdigit():
-                    has_digit=True
-                    break
-                if has_digit:
-                    print("Qualification cannot contain a digit!")
-            cities.append(input("City: "))
-            has_digit=False
-            for ch in city:
-                if ch.isdigit():
-                    has_digit=True
-                    break
-                if has_digit:
-                    print("City cannot contain a digit!")
-            occupations.append(input("Occupation: "))
-            has_digit=False
-            for ch in occupation:
-                if ch.isdigit():
-                    has_digit=True
-                    break
-                if has_digit:
-                    print("Occupation cannot contain a digit!")
-            emails.append(input("Email: "))
-            ages.append(int(input("Age: ")))
-            if age.isdigit() and int (age)>0:
-                ages.append(int(age))
-                break
-            print("Invalid age! Enter a whole number greater than 0.")
-            heights.append(float(input("Height in feet: ")))
-            if height.isdigit() and float(height)>0:
-                heights.append(float(height))
-                break
-            print("Invalid height! Enter a number greater than 0.")
-            weights.append(float(input("Weight in kg: ")))
-            if weight.isdigit() and float(weight)>0:
-                weights.append(float(weight))
-                break
-            print("Invalid weight! Enter a number greater than 0.")
-            phone_nums.append(int(input("Phone number: ")))
-            if phone_num.isdigit() and int(phone_num)>0 and len(phone_num)==11:
-                phone_nums.append(int(phone_num))
-                break
-            print("Invalid phone number! Enter an 11-number phone number!")
+
+#valid email
+def is_valid_email(email):
+    return "@" in email and email.endswith(".com") and " " not in email        
+def get_email(prompt):
+    while True:
+        value=input(prompt).strip()
+        if is_valid_email(value):
+            return value
+        print("Invalid email! Enter a valid email like ali@gmail.com") 
+
+
+
+#valid phone
+def is_valid_num(phone_num):
+    return len(phone_num)==11 and phone_num.isdigit() and phone_num.startswith("0") and " " not in phone_num
+    
+def get_phone_num(prompt):
+    while True:
+        value=input(prompt).strip()
+        if is_valid_num(value):
+            return value
+        print("Invalid phone number! Enter an 11-digit phone number that starts with 0")
+
+
+
+#valid text
+def input_text(prompt):
+    while True:
+        value=input(prompt).strip()
+        if value and value.replace(" ","").isalpha():
+            return value
+        print("Invalid input! Please enter letters only")
+
+
+
+#valid int
+def input_int(prompt):
+    while True:
+        value=input(prompt).strip()
+        if value.isdigit() and int(value) > 0:
+            return int(value)
+        print("Invalid input! Please enter digits only!")
+
+
+
+
+#valid float
+def valid_float(prompt):
+    while True:
+        value=input(prompt).strip()
+        if value.replace(".", "", 1).isdigit() and float(value) > 0:
+            return float(value)
+        print("Invalid input! Please enter digits only!")
+
+
+         
+#add member
+def add_member(names, genders, qualifications, cities, occupations, emails,
+               ages, heights, weights, phone_nums, member_ids):
+    global next_id
+
+    n = input_int("How many family members do you want to add? ")
+
+    for i in range(1, n + 1):
+        print(f"\nMember {i}")
+        name = input_text("Name: ")
+        gender = input_text("Gender: ")
+        qualification = input_text("Qualification: ")
+        city = input_text("City: ")
+        occupation = input_text("Occupation: ")
+        email = get_email("Email: ")
+        age = input_int("Age: ")
+        height = valid_float("Height in feet: ")
+        weight = valid_float("Weight in kg: ")
+        phone = get_phone_num("Phone number: ")
+
+        names.append(name)
+        genders.append(gender)
+        qualifications.append(qualification)
+        cities.append(city)
+        occupations.append(occupation)
+        emails.append(email)
+        ages.append(age)
+        heights.append(height)
+        weights.append(weight)
+        phone_nums.append(phone)
         member_ids.append(next_id)
-    next_id+=1
-            
-    return names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids
-def delete_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids):
+        print(f"Member added with ID {next_id}.")
+        next_id += 1
+
+
+
+
+#del member
+def delete_member(names, genders, qualifications, cities, occupations, 
+                  emails, ages, heights, weights, phone_nums, member_ids):
     if len(member_ids) == 0:
         print("No members to delete. Please add a member first!")
         return
-    member_id=int(input("Enter member ID to delete: "))
+    member_id=input_int("Enter member ID: ")
     if member_id not in member_ids:
         print("Member not found!")
         return
@@ -147,11 +157,17 @@ def delete_member(names, genders, qualifications, cities, occupations, emails, a
     member_ids.pop(index)
 
     print(f"Member {member_id} deleted.")
-def edit_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids):
+
+
+
+
+#edit member
+def edit_member(names, genders, qualifications, cities, occupations, 
+                emails, ages, heights, weights, phone_nums, member_ids):
     if len(member_ids) == 0:
         print("No members to edit. Please add a member first!")
         return
-    member_id=int(input("Enter member ID to edit: "))
+    member_id=input_int("Enter member ID: ")
     if member_id not in member_ids:
         print("Member not found!")
         return
@@ -194,11 +210,15 @@ def edit_member(names, genders, qualifications, cities, occupations, emails, age
         return
     print(f"Member {member_id} updated.")
 
-def search_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids):
+
+
+#search member
+def search_member(names, genders, qualifications, cities, occupations, 
+                  emails, ages, heights, weights, phone_nums, member_ids):
     if len(member_ids) == 0:
         print("No members to search.Please add a member first!")
         return
-    member_id=int(input("Enter member ID to search: "))
+    member_id=input_int("Enter member ID: ")
     if member_id not in member_ids:
         print("Member not found!")
         return
@@ -207,7 +227,10 @@ def search_member(names, genders, qualifications, cities, occupations, emails, a
                    qualifications[index], cities[index], occupations[index],
                    emails[index], ages[index], heights[index], weights[index],
                    phone_nums[index])
-    
+
+
+
+#display member
 def display_member(member_id, name, gender, qualification, city, occupation,
                    email, age, height, weight, phone):
     print(f"\n--- Member {member_id} ---")
@@ -222,7 +245,11 @@ def display_member(member_id, name, gender, qualification, city, occupation,
     print(f"Weight: {weight} kg")
     print(f"Phone: {phone}")
 
-def display_all(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids):
+
+
+#display all
+def display_all(names, genders, qualifications, cities, occupations, 
+                emails, ages, heights, weights, phone_nums, member_ids):
     if len(member_ids) == 0:
         print("No members yet.")
         return
