@@ -1,17 +1,57 @@
+def main():
+    names=[]
+    genders=[]
+    qualifications=[]
+    occupations=[]
+    cities=[]
+    emails=[]
+    ages=[]
+    heights=[]
+    weights=[]
+    phone_nums=[]
+    member_ids=[]
+    next_id = 1
+def is_valid_email(email):
+    return "@" in email and email.endswith(".com") and " " not in email        
+def get_email(prompt):
+    while True:
+        value=input(prompt).strip()
+        if is_valid_email(value):
+            return value
+        print("Invalid email! Enter a valid email like ali@gmail.com") 
+def is_valid_num(phone_num):
+    if len(phone_num)==11 and phone_num.isdigit() and phone_num.startswith("0") and " " not in phone_num:
+        return phone_num
+def get_phone_num(prompt):
+    while True:
+        value=input(prompt).strip()
+        if is_valid_num(value):
+            return value
+        print("Invalid phone number! Enter an 11-digit phone number that starts with 0")
 
-                 
-names=[]
-genders=[]
-qualifications=[]
-occupations=[]
-cities=[]
-emails=[]
-ages=[]
-heights=[]
-weights=[]
-phone_nums=[]
-member_ids=[]
-next_id = 1
+
+    while True:
+        print("What action do you want to perform?")
+        print("1. Add Member")
+        print("2. Delete Member")
+        print("3. Edit Member")
+        print("4. Search a Member")
+        action=((input("Enter action number: ")))
+        if action not in ["1", "2", "3", "4"]:
+            print("Enter a valid number between 1-4")
+            return
+        match action:
+            case "1":
+                add_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
+            case "2":
+                delete_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
+            case "3":
+                edit_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
+            case "4":
+                search_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
+            case _:
+                print("Please enter a valid number")         
+
 def add_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids): 
     global next_id 
     n=int(input("How many family members do you want to add? "))
@@ -60,15 +100,6 @@ def add_member(names, genders, qualifications, cities, occupations, emails, ages
                 if has_digit:
                     print("Occupation cannot contain a digit!")
             emails.append(input("Email: "))
-            has_character=False
-            for ch in email:
-                if ch=="@":
-                    has_character=True
-                    break
-                if not has_character:
-                    print("Email must contain '@'")
-                else:
-                    emails.append(email)
             ages.append(int(input("Age: ")))
             if age.isdigit() and int (age)>0:
                 ages.append(int(age))
@@ -172,39 +203,41 @@ def search_member(names, genders, qualifications, cities, occupations, emails, a
         print("Member not found!")
         return
     index = member_ids.index(member_id)
-    if index in member_ids():
-        print(f"\n--- Member {member_id} ---")
-        print(f"Name: {names[index]}")
-        print(f"Gender: {genders[index]}")
-        print(f"Qualification: {qualifications[index]}")
-        print(f"City: {cities[index]}")
-        print(f"Occupation: {occupations[index]}")
-        print(f"Email: {emails[index]}")
-        print(f"Age: {ages[index]}")
-        print(f"Height: {heights[index]} ft")
-        print(f"Weight: {weights[index]} kg")
-        print(f"Phone: {phone_nums[index]}")
-def main():
-    while True:
-        print("What action do you want to perform?")
-        print("1. Add Member")
-        print("2. Delete Member")
-        print("3. Edit Member")
-        print("4. Search a Member")
-        action=((input("Enter action number: ")))
-        if action not in ["1", "2", "3", "4"]:
-            print("Enter a valid number between 1-4")
-            return
-        match action:
-            case "1":
-                add_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
-            case "2":
-                delete_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
-            case "3":
-                edit_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
-            case "4":
-                search_member(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids)
-            case _:
-                print("Please enter a valid number")
+    display_member(member_ids[index], names[index], genders[index],
+                   qualifications[index], cities[index], occupations[index],
+                   emails[index], ages[index], heights[index], weights[index],
+                   phone_nums[index])
+    
+def display_member(member_id, name, gender, qualification, city, occupation,
+                   email, age, height, weight, phone):
+    print(f"\n--- Member {member_id} ---")
+    print(f"Name: {name}")
+    print(f"Gender: {gender}")
+    print(f"Qualification: {qualification}")
+    print(f"City: {city}")
+    print(f"Occupation: {occupation}")
+    print(f"Email: {email}")
+    print(f"Age: {age}")
+    print(f"Height: {height} ft")
+    print(f"Weight: {weight} kg")
+    print(f"Phone: {phone}")
+
+def display_all(names, genders, qualifications, cities, occupations, emails, ages, heights, weights, phone_nums, member_ids):
+    if len(member_ids) == 0:
+        print("No members yet.")
+        return
+    for i in range(len(member_ids)):
+        print(f"\n--- Member {member_ids[i]} ---")
+        print(f"Name: {names[i]}")
+        print(f"Gender: {genders[i]}")
+        print(f"Qualification: {qualifications[i]}")
+        print(f"City: {cities[i]}")
+        print(f"Occupation: {occupations[i]}")
+        print(f"Email: {emails[i]}")
+        print(f"Age: {ages[i]}")
+        print(f"Height: {heights[i]} ft")
+        print(f"Weight: {weights[i]} kg")
+        print(f"Phone: {phone_nums[i]}")
+
 main()
 
